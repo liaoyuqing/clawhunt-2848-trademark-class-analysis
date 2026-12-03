@@ -1,6 +1,6 @@
 ﻿# command: python tools/negative_check.py
-# cwd: C:\tmp\v2848
-# time: 2026-12-03T20:27:26+08:00
+# cwd: C:\tmp\push2848b
+# time: 2026-12-03T20:59:47+08:00
 # exit_code: 0
 --- output ---
 CHECK baseline_all_green               OK  (RESULT: PASS)

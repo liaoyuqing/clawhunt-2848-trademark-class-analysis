@@ -17,25 +17,42 @@ from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (SimpleDocTemplate, Paragraph, Spacer, Table,
                                 TableStyle, PageBreak)
 
-CJK_PATH_CANDIDATES = [
-    r"C:\Windows\Fonts\msyh.ttc",
-    r"C:\Windows\Fonts\simsun.ttc",
-    r"C:\Windows\Fonts\simhei.ttf",
+# 跨平台中文字体候选（路径, subfontIndex），按顺序取第一个存在的。
+CJK_FONT_CANDIDATES = [
+    ("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc", 0),
+    ("/usr/share/fonts/truetype/noto/NotoSansCJK-Regular.ttc", 0),
+    ("/usr/share/fonts/truetype/wqy/wqy-microhei.ttc", 0),
+    ("C:/Windows/Fonts/msyh.ttc", 0),
+    ("C:/Windows/Fonts/simsun.ttc", 0),
+    ("C:/Windows/Fonts/simhei.ttf", 0),
+    ("/System/Library/Fonts/PingFang.ttc", 0),
 ]
+
+# 解析结果：实际使用的字体路径（供日志记录）
+RESOLVED_FONT = None
+
+
+def resolve_cjk_font():
+    """按候选列表解析中文字体；环境变量 CJK_FONT_PATH 优先覆盖。"""
+    env = os.environ.get("CJK_FONT_PATH")
+    if env and os.path.exists(env):
+        return env, 0
+    for p, idx in CJK_FONT_CANDIDATES:
+        if os.path.exists(p):
+            return p, idx
+    raise SystemExit(
+        "no CJK font found; set CJK_FONT_PATH to a .ttc/.ttf with Chinese glyphs")
 
 
 def register_cjk():
-    for path in CJK_PATH_CANDIDATES:
-        if os.path.exists(path):
-            try:
-                if path.lower().endswith(".ttc"):
-                    pdfmetrics.registerFont(TTFont("CJK", path, subfontIndex=0))
-                else:
-                    pdfmetrics.registerFont(TTFont("CJK", path))
-                return "CJK"
-            except Exception:
-                continue
-    raise RuntimeError("no usable CJK font found")
+    global RESOLVED_FONT
+    path, idx = resolve_cjk_font()
+    if path.lower().endswith(".ttc"):
+        pdfmetrics.registerFont(TTFont("CJK", path, subfontIndex=idx))
+    else:
+        pdfmetrics.registerFont(TTFont("CJK", path))
+    RESOLVED_FONT = path
+    return "CJK"
 
 
 def parse_md(text):
@@ -257,6 +274,7 @@ def main():
     pdf = sys.argv[2] if len(sys.argv) > 2 else os.path.join(here, "analysis.pdf")
     pages, size = build(md, pdf)
     print("PDF: %s" % pdf)
+    print("FONT: %s" % (RESOLVED_FONT or "unknown"))
     print("PAGES: %d" % pages)
     print("BYTES: %d" % size)
     print("BUILD: OK")

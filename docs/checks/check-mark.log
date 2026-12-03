@@ -1,6 +1,6 @@
 ﻿# command: python tools/check_mark.py analysis.md
-# cwd: C:\tmp\v2848
-# time: 2026-12-03T20:27:26+08:00
+# cwd: C:\tmp\push2848b
+# time: 2026-12-03T20:59:47+08:00
 # exit_code: 0
 --- output ---
 AC1 classes_items: cls9=6 cls35=6 cls41=5 cls42=5 all_ge_5=true
