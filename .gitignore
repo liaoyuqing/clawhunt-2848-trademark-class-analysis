@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 运行期/临时
+tools/_neg_tmp.md
+*.log.tmp
+
+# 环境变量实体（仅保留 .env.example）
+.env
+
+# 系统
+.DS_Store
+Thumbs.db

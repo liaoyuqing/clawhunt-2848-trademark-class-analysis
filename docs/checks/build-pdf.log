@@ -1,0 +1,13 @@
+﻿# command: python tools/build_pdf.py
+# cwd: C:\tmp\v2848
+# time: 2026-12-03T20:27:26+08:00
+# exit_code: 0
+--- output ---
+PDF: C:\tmp\v2848\analysis.pdf
+PAGES: 4
+BYTES: 226671
+BUILD: OK
+--- summary ---
+last_line: BUILD: OK
+exit_code: 0
+

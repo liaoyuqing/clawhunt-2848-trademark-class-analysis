@@ -1,0 +1,16 @@
+﻿# command: python tools/negative_check.py
+# cwd: C:\tmp\v2848
+# time: 2026-12-03T20:27:26+08:00
+# exit_code: 0
+--- output ---
+CHECK baseline_all_green               OK  (RESULT: PASS)
+CHECK del_class41_two_items_AC1_red    OK  (RESULT: FAIL)
+CHECK blank_one_scenario_AC2_red       OK  (RESULT: FAIL)
+CHECK remove_2nd_batch_AC3_red         OK  (RESULT: FAIL)
+CHECK illegal_group_STRUCT_red         OK  (RESULT: FAIL)
+CHECK restore_all_green                OK  (RESULT: PASS)
+RESULT: PASS
+--- summary ---
+last_line: RESULT: PASS
+exit_code: 0
+
